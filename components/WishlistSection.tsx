@@ -2,8 +2,17 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Calendar, ExternalLink, Heart, Star, Users } from "lucide-react";
+import { featuredGame } from "@/lib/games";
+import {
+  ArrowRight,
+  Calendar,
+  ExternalLink,
+  Heart,
+  Star,
+  Users,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 const benefits = [
@@ -109,9 +118,10 @@ function GameCard({
       >
         <div className="relative aspect-video overflow-hidden rounded-lg">
           <Image
-            src="/lavatro.png"
+            src={featuredGame.image}
             alt="Lavatro - A clothes builder game where you wash to score points"
             fill
+            sizes="(min-width: 1024px) 600px, 100vw"
             className="object-cover"
             priority
           />
@@ -140,6 +150,13 @@ function GameCard({
               Lavatro is a clothes builder where you will wash to get as many
               points as possible.
             </p>
+            <Link
+              href={`/games/${featuredGame.slug}`}
+              className="relative z-10 mt-3 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-red-400 transition-colors hover:text-red-300"
+            >
+              Learn more about Lavatro
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
         </div>
       </div>
@@ -301,6 +318,8 @@ export default function WishlistSection() {
         loop
         muted
         playsInline
+        preload="metadata"
+        aria-hidden
         className="absolute inset-0 size-full hidden object-cover lg:block"
       >
         <source src="/clip.mp4" type="video/mp4" />
