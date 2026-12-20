@@ -1,32 +1,18 @@
-import { ArrowRight, Mail } from "lucide-react";
-import type { IconType } from "react-icons";
-import { FaInstagram, FaYoutube } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-
-const socialLinks: { name: string; href: string; icon: IconType }[] = [
-  {
-    name: "X (Formerly Twitter)",
-    href: "https://x.com/stuckpixelgame",
-    icon: FaXTwitter,
-  },
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/stuckpixelstudio",
-    icon: FaInstagram,
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/@stuckpixelstudio",
-    icon: FaYoutube,
-  },
-];
+import { siteConfig, socialLinks } from "@/lib/site";
+import { ArrowRight, Mail, Newspaper } from "lucide-react";
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative bg-zinc-950 py-24 sm:py-32">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative bg-zinc-950 py-24 sm:py-32"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-mono text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2
+            id="contact-heading"
+            className="font-mono text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Press & <span className="text-red-500">Contact</span>
           </h2>
           <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-red-500" />
@@ -51,39 +37,34 @@ export default function Contact() {
                 <div className="min-w-0">
                   <p className="text-sm text-zinc-400">Email us</p>
                   <a
-                    href="mailto:social.media@stuckpixelstudio.com"
+                    href={`mailto:${siteConfig.email}`}
                     className="font-mono text-sm md:text-base font-semibold text-white break-all hover:text-red-400 transition-colors sm:text-lg"
                   >
-                    social.media@stuckpixelstudio.com
+                    {siteConfig.email}
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Stuck Pixel Studio Info */}
+            {/* Press kit */}
             <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
               <h3 className="font-mono text-xl font-bold text-white">
-                Stuck Pixel Studio
+                Press Kit
               </h3>
-              <ul className="mt-4 space-y-3 text-sm leading-6 text-zinc-400">
-                <li className="flex gap-2">
-                  <span className="text-red-500">•</span>
-                  Access to the new games released that month.
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-red-500">•</span>
-                  Focus on small, experimental games.
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-red-500">•</span>
-                  Games debut on Patreon before appearing on Steam/itch.io
-                  later.
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-red-500">•</span>
-                  Latam indie games.
-                </li>
-              </ul>
+              <p className="mt-4 text-sm leading-6 text-zinc-400">
+                Logos, key art, screenshots and studio info — everything you
+                need to write about us.
+              </p>
+              <a
+                href={siteConfig.pressKit}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-800/50 px-4 py-2.5 font-mono text-sm font-semibold text-white transition-all hover:border-red-500/50 hover:bg-zinc-800"
+              >
+                <Newspaper className="size-4 text-zinc-400" aria-hidden />
+                Download press kit
+                <ArrowRight className="size-4 text-zinc-400" aria-hidden />
+              </a>
             </div>
           </div>
 

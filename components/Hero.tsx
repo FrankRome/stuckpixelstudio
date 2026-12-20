@@ -31,7 +31,7 @@ export default function Hero() {
       className="relative  flex min-h-screen w-full items-center justify-center overflow-hidden bg-black"
     >
       {isVisible && (
-        <div className="absolute inset-0">
+        <div aria-hidden className="absolute inset-0">
           <FaultyTerminal
             className="hidden md:block"
             scale={1}
@@ -70,7 +70,7 @@ export default function Hero() {
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-0 bg-black/40" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-black/40" />
 
       <div className="relative z-10 flex flex-col items-center gap-8 px-4 text-center">
         <div className="flex flex-col items-center gap-4">
@@ -83,31 +83,31 @@ export default function Hero() {
         </div>
 
         <div className="flex flex-col gap-4 sm:flex-row">
-          <Link 
-            href={"https://stuck-pixel-studio.itch.io/"}
-             target="_blank"
-            >
-            <Button
-              size="lg"
-              className="bg-red-600 px-8 py-6 font-mono text-base text-white shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all hover:bg-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.6)]"
-            >
-              <Gamepad2 className="mr-2 size-5" />
-              Play our Games
-            </Button>
-          </Link>
-          <a
-            href={"https://www.patreon.com/c/Stuckpixelstudio"}
-            target="_blank"
+          <Button
+            asChild
+            size="lg"
+            className="bg-red-600 px-8 py-6 font-mono text-base text-white shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all hover:bg-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.6)]"
           >
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-red-500/50 bg-black/50 px-8 py-6 font-mono text-base text-red-400 backdrop-blur-sm transition-all hover:border-red-400 hover:bg-black/70 hover:text-red-300"
+            <a
+              href="https://stuck-pixel-studio.itch.io/"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Heart className="mr-2 size-5" />
+              <Gamepad2 className="mr-2 size-5" aria-hidden />
+              Play our Games
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-red-500/50 bg-black/50 px-8 py-6 font-mono text-base text-red-400 backdrop-blur-sm transition-all hover:border-red-400 hover:bg-black/70 hover:text-red-300"
+          >
+            <Link href="/#patreon">
+              <Heart className="mr-2 size-5" aria-hidden />
               Join our Patreon
-            </Button>
-          </a>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
